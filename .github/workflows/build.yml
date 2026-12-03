@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        netty-version: [4.2.21.Final, 4.2.20.Final, 4.2.19.Final]
     steps:
       - uses: actions/checkout@v4
 
@@ -19,7 +22,7 @@ jobs:
           cache: maven
 
       - name: Build
-        run: mvn -B package
+        run: mvn -B package -Dnetty.version=${{ matrix.netty-version }}
 
       - name: Run repro (2000 iterations)
-        run: mvn -B exec:java -Dexec.args=2000
+        run: mvn -B exec:java -Dexec.args=2000 -Dnetty.version=${{ matrix.netty-version }}
