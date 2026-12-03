@@ -9,6 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         netty-version: [4.2.21.Final, 4.2.20.Final, 4.2.19.Final]
     steps:
